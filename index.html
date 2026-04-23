@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ERM Performance Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
+
+<style>
+:root {
+--navy: #0c2340;
+--navy-mid: #153556;
+--navy-light: #1e5280;
+--navy-soft: #2e72a8;
+--navy-pale: #cfe0f0;
+--navy-ghost: #eaf2fb;
+--cream: #f8f7f4;
+--white: #ffffff;
+--text: #0c1e30;
+--text-mid: #2e4d6a;
+--text-soft: #6b8da8;
+--border: #c5d9ed;
+--line: #dae8f5;
+--green: #14532d;
+--green-bg: #dcfce7;
+--amber: #7c3500;
+--amber-bg: #fff3dc;
+--red: #7f1d1d;
+--red-bg: #fee2e2;
+}
+
+*, *::before, *::after {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+font-family: 'DM Sans', sans-serif;
+background: var(--cream);
+color: var(--text);
+min-height: 100vh;
+-webkit-font-smoothing: antialiased;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(22px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+from { opacity: 0; transform: translateX(-18px); }
+to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse {
+0%, 100% { opacity: 1; }
+50% { opacity: 0.5; }
+}
+
+.fade-up { animation: fadeUp 0.6s ease both; }
+.slide-in { animation: slideIn 0.5s ease both; }
+
+/* HEADER */
+header {
+background: var(--navy);
+padding: 2.4rem 3rem 2rem;
+position: relative;
+overflow: hidden;
+}
+
+header::before {
+content: '';
+position: absolute;
+top: -100px;
+right: -120px;
+width: 420px;
+height: 420px;
+border-radius: 50%;
+background: radial-gradient(circle, rgba(30,82,128,0.4) 0%, transparent 65%);
+}
+
+header::after {
+content: '';
+position: absolute;
+bottom: 0;
+left: 0;
+right: 0;
+height: 2px;
+background: linear-gradient(90deg, transparent, var(--navy-soft), #7ab8e8, var(--navy-soft), transparent);
+}
+
+.header-title {
+font-family: 'Playfair Display', serif;
+}
+
+/* NAV */
+.nav-wrap {
+background: var(--white);
+border-bottom: 1px solid var(--border);
+position: sticky;
+top: 0;
+z-index: 100;
+}
+
+/* PANELS */
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* IMPORTANT FIX FOR "NOT CLICKABLE" ISSUE */
+main {
+position: relative;
+z-index: 1;
+}
+
+/* BUTTONS */
+button {
+cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="header-title" style="color:white;">
+ERM Performance Dashboard
+</div>
+</header>
+
+<nav class="nav-wrap">
+<button onclick="switchTab('overview', this)">Overview</button>
+<button onclick="switchTab('performance', this)">Performance</button>
+</nav>
+
+<main>
+
+<div id="panel-overview" class="panel active">
+<h2>Overview Section</h2>
+</div>
+
+<div id="panel-performance" class="panel">
+<h2>Performance Section</h2>
+</div>
+
+</main>
+
+<script>
+function switchTab(panelId, btn) {
+document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+document.getElementById('panel-' + panelId).classList.add('active');
+}
+</script>
+
+</body>
+</html>
